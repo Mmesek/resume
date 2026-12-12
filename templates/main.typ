@@ -1,7 +1,7 @@
 #import "sections.typ"
 #import "sidebar.typ"
 
-#set page(paper: "a4", margin: (x: 0.5cm, y: 0.2cm))
+#set page(paper: "a4", margin: (x: 0.65cm, y: 0.5cm))
 #set text(font: "Roboto")
 
 #let author = sys.inputs.at("author", default: "")
@@ -21,7 +21,7 @@
 #let contact_data = {
   if sys.inputs.at("contact", default: "") != "" {
     yaml(sys.inputs.at("contact", default: "../meta/contact.yaml"))
-  } else { ("email": "", "phone": "") }
+  } else { ("email": "email@email.com", "phone": "+48 123 456 789") }
 }
 
 #grid(
