@@ -184,4 +184,5 @@ def make_cloud(items: list[str]) -> str:
 
 
 if __name__ == "__main__":
+    print(parse_object(utils.load(utils.CONFIG_DIR + "experience.yml")))
     print(parse_object(utils.load(utils.CONFIG_DIR + "sections.yml")))
