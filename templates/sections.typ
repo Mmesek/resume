@@ -66,19 +66,54 @@
   [= #fa-icon(icon) #name]
 
   for item in roles {
-    [== #if "icon" in item { box(image(item.icon, width: 10pt)) } #item.at("company", default: item.at(
-      "name",
-      default: "Unnamed Company",
-    ))]
-    [=== #if "role" in item { "💻 " + emph(item.at("role", default: "")) } #h(1fr) #term(
-      item.at("start", default: item.at("date", default: "")),
-      item.at("end", default: ""),
-    )]
+    block(
+      {
+        [== #if "icon" in item { box(image(item.icon, width: 10pt)) } #item.at("company", default: item.at(
+          "name",
+          default: "Unnamed Company",
+        ))]
+        if "role" in item or "start" in item or "end" in item {
+          [=== #if "role" in item { "💻 " + emph(item.at("role", default: "")) } #h(1fr) #term(
+            item.at("start", default: item.at("date", default: "")),
+            item.at("end", default: ""),
+          )]
+        }
+        if "roles" in item {
+          if "roles" in item {
+            for i in item.at("roles", default: ()) {
+              block(
+                {
+                  heading(
+                    {
+                      "💻 " + emph(i.at("role", default: ""))
+                      h(1fr)
+                      term(
+                        i.at("start", default: i.at("date", default: "")),
+                        i.at("end", default: ""),
+                      )
+                    },
+                    depth: 3,
+                  )
+                  if "description" in i.keys() {
+                    show raw: x => sidebar.inline_tag(x)
+                    cmarker.render(i.description)
+                  }
+                },
+                stroke: (left: (paint: blue, cap: "round", dash: "dotted"), bottom: blue),
+                outset: (left: 0.1em, bottom: 0.3em),
+              )
+            }
+          }
+        }
 
-    if "description" in item.keys() {
-      show raw: x => sidebar.inline_tag(x)
-      cmarker.render(item.description)
-    }
+        if "description" in item.keys() {
+          show raw: x => sidebar.inline_tag(x)
+          cmarker.render(item.description)
+        }
+      },
+      stroke: (left: (cap: "round", paint: rgb("#c0c0c0")), bottom: (black)),
+      outset: (left: 0.3em, bottom: 0.5em),
+    )
   }
 }
 
