@@ -1,6 +1,7 @@
 #import "spidergraph.typ"
 #import "@preview/cloudy:0.1.1"
 #import "@preview/fontawesome:0.6.0": fa-icon
+#import "@preview/cmarker:0.1.6"
 
 #let primary_colour = rgb("#0281f8")
 #let secondary_colour = rgb("#4b4b4b")
@@ -56,7 +57,7 @@
       .enumerate()
       .map(value => {
         if "description" in value.at(1) {
-          list.item(value.at(1).name + " - " + value.at(1).description)
+          list.item(cmarker.render(value.at(1).name) + " - " + cmarker.render(value.at(1).description))
         } else {
           familiarity(value.at(0), value.at(1).name, value.at(1).proficiency)
         }
@@ -65,11 +66,12 @@
 }
 
 #let inline_tag(name) = {
-  box(name, stroke: gray.lighten(10%), inset: (x: 0.1pt, y: 0.01pt), outset: (x: 0.5pt, y: 2pt), radius: 40%)
+  box(name, stroke: gray.lighten(70%), inset: (x: 0.1pt, y: 0.01pt), outset: (x: 0.5pt, y: 2pt), radius: 40%)
 }
 
 #let add_section(name, section) = {
   if name == "Spidergraph" {
+    show: set align(center)
     spidergraph.spidergraph(
       section.list.sorted(key: v => v.proficiency, by: (l, r) => l >= r).map(s => (s.name, s.proficiency / max_rating)),
       fill: blue.transparentize(50%),
