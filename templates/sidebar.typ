@@ -80,6 +80,8 @@
     [== #name #fa-icon(section.icon)]
 
     if section.keys().contains("list") {
+      show: set list(marker: "")
+      show list.item: x => box(x) + " •" + [\ ]
       add_list(section.list, columns: section.at("columns", default: 2))
     } else if section.keys().contains("cloud") {
       show text: set text(size: 8pt)
