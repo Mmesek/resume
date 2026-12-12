@@ -25,13 +25,14 @@
 }
 
 #grid(
-  columns: (1fr, 3fr),
-  column-gutter: 2em,
+  columns: (0.98fr, 0fr, 3fr),
+  column-gutter: 1em,
   {
     if meta_data.len() > 0 {
       sections.contact(meta_data, contact_data, author)
     }
     sections.side(sections_file)
   },
+  line(angle: 90deg, length: 100%),
   sections.main(sections_file),
 )
